@@ -5,3 +5,4 @@ psycopg[binary]
 geopandas
 shapely
 lxml
+statsmodels

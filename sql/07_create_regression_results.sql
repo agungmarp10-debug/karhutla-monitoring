@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS gold.mart_regression_results (
+    variable VARCHAR(100) PRIMARY KEY,
+    variable_label VARCHAR(100) NOT NULL,
+    coefficient DOUBLE PRECISION NOT NULL,
+    original_p_value DOUBLE PRECISION NOT NULL,
+    robust_p_value DOUBLE PRECISION NOT NULL,
+    increment DOUBLE PRECISION NOT NULL,
+    increment_unit VARCHAR(50) NOT NULL,
+    effect_pct DOUBLE PRECISION NOT NULL,
+    ci_lower_pct DOUBLE PRECISION NOT NULL,
+    ci_upper_pct DOUBLE PRECISION NOT NULL,
+    model_name VARCHAR(100) NOT NULL,
+    model_records INTEGER NOT NULL,
+    model_aic DOUBLE PRECISION NOT NULL,
+    model_alpha DOUBLE PRECISION NOT NULL,
+    hac_bandwidth INTEGER NOT NULL,
+    earliest_date DATE NOT NULL,
+    latest_date DATE NOT NULL,
+    updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP
+);

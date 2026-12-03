@@ -1,0 +1,585 @@
+﻿[
+    {
+        "id":  40,
+        "name":  "Total Detected Hotspots",
+        "description":  null,
+        "display":  "scalar",
+        "type":  "question",
+        "dataset_query":  {
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    SUM(hotspot_count) AS total_hotspots\nFROM gold.mart_fire_monitoring\nWHERE fire_coverage_complete = TRUE\n[[AND {{province}}]];",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "8c460f24-5526-4e5a-ad18-02b1803dd8fc",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "24dda4e3-5ebc-46f1-9daa-aa1836c08168"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ],
+                              "lib/type":  "mbql/query",
+                              "database":  2
+                          },
+        "visualization_settings":  {
+                                       "scalar.segments":  [
+
+                                                           ]
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "8c460f24-5526-4e5a-ad18-02b1803dd8fc",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true,
+                               "values_source_type":  null,
+                               "values_source_config":  {
+
+                                                        }
+                           }
+                       ]
+    },
+    {
+        "id":  41,
+        "name":  "Latest Daily Hotspots",
+        "description":  null,
+        "display":  "scalar",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    SUM(hotspot_count) AS latest_daily_hotspots\nFROM gold.mart_fire_monitoring\nWHERE fire_coverage_complete = TRUE\nAND observation_date = (\n    SELECT MAX(observation_date)\n    FROM gold.mart_fire_monitoring\n    WHERE fire_coverage_complete = TRUE\n)\n[[AND {{province}}]];",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "a7c8b2c6-bf4b-4478-91ac-4504b1c3bfa2",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "e8394c1b-1fa7-407e-805a-5a5ab378c88f"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "scalar.segments":  [
+
+                                                           ]
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "a7c8b2c6-bf4b-4478-91ac-4504b1c3bfa2",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true
+                           }
+                       ]
+    },
+    {
+        "id":  42,
+        "name":  "Latest Daily Hotspot Distribution",
+        "description":  "For Kalimantan and Sumatra provinces only",
+        "display":  "map",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    province_name,\n    observation_date,\n    hotspot_count\nFROM gold.mart_fire_monitoring\nWHERE fire_coverage_complete = TRUE\nAND observation_date = (\n    SELECT MAX(observation_date)\n    FROM gold.mart_fire_monitoring\n    WHERE fire_coverage_complete = TRUE\n)\n[[AND {{province}}]]\nORDER BY hotspot_count DESC;",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "cf43bd77-447a-44c4-b3d3-3cce58770d2b",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "d47b4586-79a5-4b82-bba6-19e544c24e65"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "map.region":  "96abba4c-10e2-4e0f-9222-c299e86074e7",
+                                       "map.colors":  [
+                                                          "rgb(252, 218, 218)",
+                                                          "rgb(246, 169, 169)",
+                                                          "rgb(241, 120, 120)",
+                                                          "rgb(236, 71, 71)",
+                                                          "hsl(0, 82.9%, 43.2%)"
+                                                      ]
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "cf43bd77-447a-44c4-b3d3-3cce58770d2b",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true
+                           }
+                       ]
+    },
+    {
+        "id":  43,
+        "name":  "Historical CPO Price Trend",
+        "description":  null,
+        "display":  "line",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    price_date,\n    cpo_price_myr\nFROM silver.fact_daily_cpo\nORDER BY price_date;"
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "graph.x_axis.title_text":  "Historical CPO Price Trend",
+                                       "graph.show_values":  false,
+                                       "graph.y_axis.title_text":  "CPO Price (MYR/tonne)",
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "price_date"
+                                                            ],
+                                       "timeline.selected_timeline_ids":  [
+
+                                                                          ],
+                                       "timeline.excluded_timeline_event_ids":  [
+
+                                                                                ],
+                                       "graph.metrics":  [
+                                                             "cpo_price_myr"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  44,
+        "name":  "Historical Lagged CPO Prices",
+        "description":  null,
+        "display":  "line",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT DISTINCT\n    observation_date,\n    cpo_price_30d,\n    cpo_price_90d,\n    cpo_price_180d\nFROM gold.mart_fire_monitoring\nWHERE cpo_price_30d IS NOT NULL\nORDER BY observation_date;"
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "graph.y_axis.title_text":  "CPO Price (MYR/tonne)",
+                                       "series_settings":  {
+                                                               "cpo_price_30d":  {
+                                                                                     "title":  "30-day lag"
+                                                                                 },
+                                                               "cpo_price_90d":  {
+                                                                                     "title":  "90-day lag"
+                                                                                 },
+                                                               "cpo_price_180d":  {
+                                                                                      "title":  "180-day lag"
+                                                                                  }
+                                                           },
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "observation_date"
+                                                            ],
+                                       "timeline.selected_timeline_ids":  [
+
+                                                                          ],
+                                       "timeline.excluded_timeline_event_ids":  [
+
+                                                                                ],
+                                       "graph.metrics":  [
+                                                             "cpo_price_30d",
+                                                             "cpo_price_90d",
+                                                             "cpo_price_180d"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  45,
+        "name":  "Regression Analysis - Hotspot Associations",
+        "description":  null,
+        "display":  "row",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    CONCAT(\n        variable_label,\n        \u0027 (+\u0027,\n        increment,\n        \u0027 \u0027,\n        increment_unit,\n        \u0027)\u0027\n    ) AS variable,\n    CASE\n        WHEN variable = \u0027cpo_price_30d\u0027\n        THEN ROUND(effect_pct::numeric, 2)\n    END AS cpo_effect,\n    CASE\n        WHEN variable \u003c\u003e \u0027cpo_price_30d\u0027\n        THEN ROUND(effect_pct::numeric, 2)\n    END AS weather_effect\nFROM gold.mart_regression_results\nORDER BY effect_pct DESC;"
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "series_settings":  {
+                                                               "-46.43":  {
+                                                                              "color":  "#509EE3",
+                                                                              "color_name":  "accent0"
+                                                                          },
+                                                               "-4.27":  {
+                                                                             "color":  "#509EE3",
+                                                                             "color_name":  "accent0"
+                                                                         },
+                                                               "-25.19":  {
+                                                                              "color":  "#509EE3",
+                                                                              "color_name":  "accent0"
+                                                                          },
+                                                               "cpo_effect":  {
+                                                                                  "color":  "#EF8C8C",
+                                                                                  "color_name":  "accent3"
+                                                                              },
+                                                               "weather_effect":  {
+                                                                                      "color":  "#509EE3",
+                                                                                      "color_name":  "accent0"
+                                                                                  }
+                                                           },
+                                       "graph.dimensions":  [
+                                                                "variable"
+                                                            ],
+                                       "graph.series_order_dimension":  null,
+                                       "graph.series_order":  null,
+                                       "graph.show_values":  true,
+                                       "graph.y_axis.title_text":  "Estimated Change in Hotspot Count (%)",
+                                       "graph.metrics":  [
+                                                             "cpo_effect",
+                                                             "weather_effect"
+                                                         ]
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  46,
+        "name":  "Regression Statistical Summary",
+        "description":  null,
+        "display":  "table",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    variable_label AS \"Variable\",\n    CONCAT(increment, \u0027 \u0027, increment_unit) AS \"Increment\",\n    ROUND(effect_pct::numeric, 2) AS \"Effect (%)\",\n    CASE\n        WHEN robust_p_value \u003c 0.0001 THEN \u0027\u003c0.0001\u0027\n        ELSE TO_CHAR(robust_p_value, \u00270.000000\u0027)\n    END AS \"Robust P-Value\",\n    CONCAT(\n        ROUND(ci_lower_pct::numeric, 2),\n        \u0027% to \u0027,\n        ROUND(ci_upper_pct::numeric, 2),\n        \u0027%\u0027\n    ) AS \"95% Confidence Interval\",\n    CASE\n        WHEN robust_p_value \u003c 0.05 THEN \u0027Significant\u0027\n        ELSE \u0027Not Significant\u0027\n    END AS \"Nominal Significance\"\nFROM gold.mart_regression_results\nORDER BY effect_pct DESC;"
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "table.pivot":  false,
+                                       "table.pivot_column":  "Nominal Significance",
+                                       "table.cell_column":  "Effect (%)"
+                                   },
+        "parameters":  [
+
+                       ]
+    },
+    {
+        "id":  47,
+        "name":  "Historical Temperature Trends",
+        "description":  null,
+        "display":  "line",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    observation_date,\n    ROUND(AVG(avg_temperature_7d)::numeric, 2)\n        AS temperature_7d,\n    ROUND(AVG(avg_temperature_30d)::numeric, 2)\n        AS temperature_30d,\n    ROUND(AVG(avg_temperature_60d)::numeric, 2)\n        AS temperature_60d\nFROM gold.mart_fire_monitoring\nWHERE avg_temperature_60d IS NOT NULL\n[[AND {{province}}]]\nGROUP BY observation_date\nHAVING COUNT(DISTINCT province_name) = (\n    SELECT COUNT(DISTINCT province_name)\n    FROM gold.mart_fire_monitoring\n    WHERE TRUE\n    [[AND {{province}}]]\n)\nORDER BY observation_date;",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "7b52f549-2e40-4919-9fb6-918f277030f9",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "71f3092b-9046-4893-aaba-6d609057ccea"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "graph.y_axis.title_text":  "\tTemperature (°C)",
+                                       "timeline.excluded_timeline_event_ids":  [
+
+                                                                                ],
+                                       "graph.y_axis.max":  28,
+                                       "graph.y_axis.auto_split":  false,
+                                       "graph.metrics":  [
+                                                             "temperature_7d",
+                                                             "temperature_30d",
+                                                             "temperature_60d"
+                                                         ],
+                                       "series_settings":  {
+                                                               "temperature_7d":  {
+                                                                                      "title":  "7-Day Average"
+                                                                                  },
+                                                               "temperature_30d":  {
+                                                                                       "title":  "30-Day Average"
+                                                                                   },
+                                                               "temperature_60d":  {
+                                                                                       "title":  "60-Day Average"
+                                                                                   }
+                                                           },
+                                       "graph.y_axis.auto_range":  false,
+                                       "timeline.selected_timeline_ids":  [
+
+                                                                          ],
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "observation_date"
+                                                            ],
+                                       "graph.y_axis.min":  23
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "7b52f549-2e40-4919-9fb6-918f277030f9",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true
+                           }
+                       ]
+    },
+    {
+        "id":  48,
+        "name":  "Historical Rainfall Trends",
+        "description":  null,
+        "display":  "line",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    observation_date,\n    ROUND(AVG(cumulative_rainfall_7d)::numeric, 2)\n        AS \"7-Day Cumulative Rainfall\",\n    ROUND(AVG(cumulative_rainfall_30d)::numeric, 2)\n        AS \"30-Day Cumulative Rainfall\",\n    ROUND(AVG(cumulative_rainfall_60d)::numeric, 2)\n        AS \"60-Day Cumulative Rainfall\"\nFROM gold.mart_fire_monitoring\nWHERE cumulative_rainfall_60d IS NOT NULL\n[[AND {{province}}]]\nGROUP BY observation_date\nHAVING COUNT(DISTINCT province_name) = (\n    SELECT COUNT(DISTINCT province_name)\n    FROM gold.mart_fire_monitoring\n    WHERE TRUE\n    [[AND {{province}}]]\n)\nORDER BY observation_date;",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "cee00484-1066-4b37-a55f-18b863bf26b3",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "22cdeabf-ac0e-4b87-b80b-c34a586e07fb"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "series_settings":  {
+                                                               "30-Day Cumulative Rainfall":  {
+                                                                                                  "color":  "#F9D45C",
+                                                                                                  "color_name":  "accent4"
+                                                                                              },
+                                                               "7-Day Cumulative Rainfall":  {
+                                                                                                 "color":  "#509EE3",
+                                                                                                 "color_name":  "accent0"
+                                                                                             },
+                                                               "60-Day Cumulative Rainfall":  {
+                                                                                                  "color":  "#A989C5",
+                                                                                                  "color_name":  "accent2"
+                                                                                              }
+                                                           },
+                                       "graph.y_axis.title_text":  "Cumulative Rainfall (mm)",
+                                       "graph.y_axis.auto_split":  false,
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "observation_date"
+                                                            ],
+                                       "timeline.selected_timeline_ids":  [
+
+                                                                          ],
+                                       "timeline.excluded_timeline_event_ids":  [
+
+                                                                                ],
+                                       "graph.metrics":  [
+                                                             "7-Day Cumulative Rainfall",
+                                                             "30-Day Cumulative Rainfall",
+                                                             "60-Day Cumulative Rainfall"
+                                                         ]
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "cee00484-1066-4b37-a55f-18b863bf26b3",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true
+                           }
+                       ]
+    },
+    {
+        "id":  49,
+        "name":  "Historical Humidity Trends",
+        "description":  null,
+        "display":  "line",
+        "type":  "question",
+        "dataset_query":  {
+                              "database":  2,
+                              "lib/type":  "mbql/query",
+                              "stages":  [
+                                             {
+                                                 "lib/type":  "mbql.stage/native",
+                                                 "native":  "SELECT\n    observation_date,\n    ROUND(AVG(avg_humidity_7d)::numeric, 2)\n        AS \"7-Day Average Humidity\",\n    ROUND(AVG(avg_humidity_30d)::numeric, 2)\n        AS \"30-Day Average Humidity\",\n    ROUND(AVG(avg_humidity_60d)::numeric, 2)\n        AS \"60-Day Average Humidity\"\nFROM gold.mart_fire_monitoring\nWHERE avg_humidity_60d IS NOT NULL\n[[AND {{province}}]]\nGROUP BY observation_date\nHAVING COUNT(DISTINCT province_name) = (\n    SELECT COUNT(DISTINCT province_name)\n    FROM gold.mart_fire_monitoring\n    WHERE TRUE\n    [[AND {{province}}]]\n)\nORDER BY observation_date;",
+                                                 "template-tags":  [
+                                                                       {
+                                                                           "type":  "dimension",
+                                                                           "name":  "province",
+                                                                           "widget-type":  "string/=",
+                                                                           "id":  "cbebd82a-2d52-4e4d-afdf-939718c8b091",
+                                                                           "display-name":  "Province",
+                                                                           "dimension":  [
+                                                                                             "field",
+                                                                                             {
+                                                                                                 "lib/uuid":  "4a92460a-4e7b-48ce-bfd0-77df3be067c9"
+                                                                                             },
+                                                                                             107
+                                                                                         ]
+                                                                       }
+                                                                   ]
+                                             }
+                                         ]
+                          },
+        "visualization_settings":  {
+                                       "graph.y_axis.title_text":  "Relative Humidity (%)",
+                                       "timeline.excluded_timeline_event_ids":  [
+
+                                                                                ],
+                                       "graph.y_axis.max":  95,
+                                       "graph.y_axis.auto_split":  false,
+                                       "graph.metrics":  [
+                                                             "7-Day Average Humidity",
+                                                             "30-Day Average Humidity",
+                                                             "60-Day Average Humidity"
+                                                         ],
+                                       "series_settings":  {
+                                                               "30-Day Average Humidity":  {
+                                                                                               "color":  "#F9D45C",
+                                                                                               "color_name":  "accent4"
+                                                                                           },
+                                                               "60-Day Average Humidity":  {
+                                                                                               "color":  "#A989C5",
+                                                                                               "color_name":  "accent2"
+                                                                                           }
+                                                           },
+                                       "graph.y_axis.auto_range":  false,
+                                       "timeline.selected_timeline_ids":  [
+
+                                                                          ],
+                                       "graph.x_axis.scale":  "timeseries",
+                                       "graph.dimensions":  [
+                                                                "observation_date"
+                                                            ],
+                                       "graph.y_axis.min":  75
+                                   },
+        "parameters":  [
+                           {
+                               "id":  "cbebd82a-2d52-4e4d-afdf-939718c8b091",
+                               "type":  "string/=",
+                               "target":  [
+                                              "dimension",
+                                              [
+                                                  "template-tag",
+                                                  "province"
+                                              ]
+                                          ],
+                               "name":  "Province",
+                               "slug":  "province",
+                               "isMultiSelect":  true
+                           }
+                       ]
+    }
+]

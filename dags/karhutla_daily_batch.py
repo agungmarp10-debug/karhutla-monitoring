@@ -33,7 +33,8 @@ def initialize_warehouse():
         "02_create_bronze_tables.sql",
         "03_create_silver_tables.sql",
         "04_create_gold_tables.sql",
-        "06_create_fire_coverage.sql"
+        "06_create_fire_coverage.sql",
+        "07_create_regression_results.sql"
     ]
 
     with get_connection() as conn:
@@ -143,6 +144,15 @@ def run_gold():
     print("Gold transformation completed.")
 
 
+def run_regression():
+
+    from analyze_fire import run_analysis
+
+    run_analysis()
+
+    print("Regression analysis completed.")
+
+
 default_args = {
     "owner": "karhutla",
     "retries": 2,
@@ -154,7 +164,10 @@ with DAG(
 
     dag_id="karhutla_daily_batch",
 
-    description="Daily Karhutla monitoring ELT pipeline",
+    description=(
+        "Daily Karhutla monitoring ELT "
+        "and regression analysis pipeline"
+    ),
 
     default_args=default_args,
 
@@ -169,7 +182,7 @@ with DAG(
 
     max_active_runs=1,
 
-    tags=["karhutla", "daily", "elt"]
+    tags=["karhutla", "daily", "elt", "analytics"]
 
 ) as dag:
 
@@ -212,8 +225,14 @@ with DAG(
     )
 
 
+    regression_task = PythonOperator(
+        task_id="run_regression",
+        python_callable=run_regression
+    )
+
+
     init_task >> [
         firms_task,
         weather_task,
         cpo_task
-    ] >> silver_task >> gold_task
+    ] >> silver_task >> gold_task >> regression_task

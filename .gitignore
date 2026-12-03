@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+# Raw Metabase exports
+/metabase/cards.json
+/metabase/dashboard.json

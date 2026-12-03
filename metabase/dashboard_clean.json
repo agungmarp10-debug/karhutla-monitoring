@@ -1,0 +1,271 @@
+﻿{
+    "dashcards":  [
+                      {
+                          "id":  37,
+                          "card_id":  40,
+                          "row":  0,
+                          "col":  0,
+                          "size_x":  6,
+                          "size_y":  3,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  40,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  38,
+                          "card_id":  41,
+                          "row":  3,
+                          "col":  0,
+                          "size_x":  6,
+                          "size_y":  3,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  41,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  39,
+                          "card_id":  42,
+                          "row":  6,
+                          "col":  0,
+                          "size_x":  24,
+                          "size_y":  10,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  42,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  40,
+                          "card_id":  43,
+                          "row":  22,
+                          "col":  0,
+                          "size_x":  12,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+
+                                                 ],
+                          "visualization_settings":  {
+                                                         "visualization":  {
+                                                                               "display":  "line",
+                                                                               "columnValuesMapping":  {
+                                                                                                           "COLUMN_1":  [
+                                                                                                                            {
+                                                                                                                                "sourceId":  "card:43",
+                                                                                                                                "originalName":  "price_date",
+                                                                                                                                "name":  "COLUMN_1"
+                                                                                                                            }
+                                                                                                                        ],
+                                                                                                           "COLUMN_2":  [
+                                                                                                                            {
+                                                                                                                                "sourceId":  "card:43",
+                                                                                                                                "originalName":  "cpo_price_myr",
+                                                                                                                                "name":  "COLUMN_2"
+                                                                                                                            }
+                                                                                                                        ]
+                                                                                                       },
+                                                                               "settings":  {
+                                                                                                "graph.x_axis.title_text":  "Date",
+                                                                                                "graph.show_values":  false,
+                                                                                                "graph.y_axis.title_text":  "CPO Price (MYR/tonne)",
+                                                                                                "graph.x_axis.scale":  "timeseries",
+                                                                                                "graph.dimensions":  [
+                                                                                                                         "COLUMN_1"
+                                                                                                                     ],
+                                                                                                "timeline.selected_timeline_ids":  [
+
+                                                                                                                                   ],
+                                                                                                "timeline.excluded_timeline_event_ids":  [
+
+                                                                                                                                         ],
+                                                                                                "graph.metrics":  [
+                                                                                                                      "COLUMN_2"
+                                                                                                                  ]
+                                                                                            }
+                                                                           }
+                                                     }
+                      },
+                      {
+                          "id":  41,
+                          "card_id":  44,
+                          "row":  22,
+                          "col":  12,
+                          "size_x":  12,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  42,
+                          "card_id":  45,
+                          "row":  0,
+                          "col":  6,
+                          "size_x":  18,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  43,
+                          "card_id":  46,
+                          "row":  16,
+                          "col":  0,
+                          "size_x":  24,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  44,
+                          "card_id":  47,
+                          "row":  28,
+                          "col":  0,
+                          "size_x":  12,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  47,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  45,
+                          "card_id":  48,
+                          "row":  28,
+                          "col":  12,
+                          "size_x":  12,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  48,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      },
+                      {
+                          "id":  46,
+                          "card_id":  49,
+                          "row":  34,
+                          "col":  0,
+                          "size_x":  12,
+                          "size_y":  6,
+                          "parameter_mappings":  [
+                                                     {
+                                                         "parameter_id":  "624fec6c",
+                                                         "card_id":  49,
+                                                         "target":  [
+                                                                        "dimension",
+                                                                        [
+                                                                            "template-tag",
+                                                                            "province"
+                                                                        ],
+                                                                        {
+                                                                            "stage-number":  0
+                                                                        }
+                                                                    ]
+                                                     }
+                                                 ],
+                          "visualization_settings":  {
+
+                                                     }
+                      }
+                  ],
+    "width":  "fixed",
+    "description":  null,
+    "name":  "Karhutla Monitoring",
+    "parameters":  [
+                       {
+                           "name":  "Province",
+                           "type":  "string/=",
+                           "sectionId":  "string",
+                           "slug":  "province",
+                           "id":  "624fec6c",
+                           "values_query_type":  "list"
+                       }
+                   ]
+}
