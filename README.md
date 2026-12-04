@@ -44,7 +44,7 @@ flowchart TD
     F --> G[PostgreSQL Gold Layer]
 
     G --> H[Fire Monitoring Data Mart]
-    H --> I[Poisson Regression]
+    H --> I[Negative Binomial Regression]
     I --> J[Regression Results Data Mart]
 
     H --> K[Metabase Dashboard]
@@ -307,9 +307,9 @@ CPO price and regression visualizations remain independent of the province filte
 
 ## 12. Analytical Methodology
 
-The project applies Poisson regression to investigate statistical associations between detected hotspot counts and explanatory variables related to weather conditions and CPO prices.
+The project applies Negative Binomial regression to investigate statistical associations between detected hotspot counts and explanatory variables related to weather conditions and CPO prices.
 
-Poisson regression is used because hotspot counts represent non-negative count data.
+Negative Binomial regression is used because hotspot counts represent non-negative count data and is less sensitive to overdispersion, as is the character of fire hotspots.
 
 The analysis considers:
 
@@ -329,7 +329,6 @@ The results should be interpreted as statistical associations rather than eviden
 - Data availability depends on external data providers.
 - Weather and hotspot observations may have reporting delays.
 - The custom Indonesia map requires access to an externally hosted GeoJSON file.
-- Poisson regression may be affected by overdispersion, omitted variables, and spatial or temporal dependence.
 - Statistical associations do not establish causality.
 - Some software dependencies are not pinned to specific versions, which may affect deployment reproducibility.
 - The dashboard restoration script does not automatically repair partially restored dashboards.
